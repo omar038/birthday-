@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  /* Inspired directly by Manar's black scratch-art drawings with luminous mint, cyan, starlight-gold, and violet lines */
+  --bg-chalk: #090b10;
+  --surface-sketch: #12151e;
+  --surface-elevated: #191e2a;
+  --ink-ivory: #f2f6f4;
+  --ink-muted: #9eb0aa;
+  --hairline: rgba(92, 236, 192, 0.16);
+  --hairline-soft: rgba(242, 246, 244, 0.12);
+  --scratch-mint: #4ee6b0;
+  --scratch-mint-hover: #6ff0c2;
+  --scratch-cyan: #53c8e8;
+  --scratch-gold: #e7df86;
+  --scratch-lavender: #a992f5;
+  --paper-letter: #f7f4ec;
+  --ink-letter: #16181d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-chalk);
+    color: var(--ink-ivory);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-chalk);
+    color: var(--ink-ivory);
+  }
+}
+
+.font-editorial {
+  font-family: 'Amiri', 'Playfair Display', Georgia, serif;
+}
+
+.font-cinema-latin {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-timecode {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle scratch-paper texture */
+.scratch-canvas {
+  background-image:
+    radial-gradient(rgba(92, 236, 192, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(231, 223, 134, 0.045) 1px, transparent 0);
+  background-size: 32px 32px, 52px 52px;
+  background-position: 0 0, 16px 24px;
+}
+
+/* Scratch-art subtle glowing line gradient border accent */
+.scratch-glow-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(83, 200, 232, 0.55) 22%,
+    rgba(78, 230, 176, 0.85) 50%,
+    rgba(231, 223, 134, 0.65) 78%,
+    transparent 100%
+  );
+}
+
+/* 3D Polaroid Flip Utilities */
+.polaroid-perspective {
+  perspective: 1200px;
+}
+
+.polaroid-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.polaroid-flipped {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.polaroid-back {
+  transform: rotateY(180deg);
+}
+
+/* Candle flame flicker & smoke */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1, 1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  35% {
+    transform: translateX(-50%) scale(0.94, 1.07) rotate(2deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-50%) scale(1.04, 0.96) rotate(-1deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translate(-50%, 0) scale(0.7);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -36px) scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes candleHalo {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.12);
+  }
+}
+
+.animate-flame {
+  animation: flameFlicker 1.6s ease-in-out infinite;
+}
+
+.animate-smoke {
+  animation: smokeRise 1.8s ease-out forwards;
+}
+
+.animate-twinkle {
+  animation: starTwinkle 3.4s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: gentleFloat 4.6s ease-in-out infinite;
+}
+
+.animate-candle-halo {
+  animation: candleHalo 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-flame,
+  .animate-smoke,
+  .animate-twinkle,
+  .animate-float,
+  .animate-candle-halo {
+    animation: none;
+  }
+  .polaroid-inner {
+    transition: transform 0.2s ease;
+  }
+}
